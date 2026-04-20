@@ -1,0 +1,31 @@
+[package]
+name = "rollup"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+rs_merkle = "1.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.8"
+hex = "0.4"
+anyhow = "1.0"
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.10"
+colored = "2.0"
+rayon = "1.7"
+indicatif = "0.17"
+
+# Optional CUDA support
+cudarc = { version = "0.11", features = ["cuda-12040"], optional = true }
+bytemuck = { version = "1.14", optional = true }
+
+[build-dependencies]
+cc = { version = "1.0", features = ["parallel"] }
+
+[features]
+default = []
+cuda = ["dep:cudarc", "dep:bytemuck"]
